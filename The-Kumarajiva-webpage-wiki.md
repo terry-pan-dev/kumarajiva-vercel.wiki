@@ -8,7 +8,7 @@ This project is a website to help streamline translation work for Buddhist texts
 
 `npm` is a dependency. You can install this now using fast node manager ([fnm](https://github.com/Schniz/fnm)).
 
-For example, to install on Linux,
+For example, to install `fnm` on Linux,
 ```
 curl -fsSL https://fnm.vercel.app/install | bash
 ```
