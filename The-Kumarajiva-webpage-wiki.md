@@ -25,3 +25,5 @@ now in the root directory of this repository, install the node dependencies with
 npm install
 ```
 
+Alternatively, can manage node versions with [pnpm](https://pnpm.io/). `pnpm` is required for husky's pre-commit git hook.
+
