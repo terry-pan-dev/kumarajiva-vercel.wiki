@@ -27,3 +27,9 @@ npm install
 
 Alternatively, can manage node versions with [pnpm](https://pnpm.io/). `pnpm` is required for husky's pre-commit git hook.
 
+install [vercel cli](https://vercel.com/docs/cli), to be able to download environment variables.
+```
+vercel env pull
+```
+
+you'll need to log into vercel, and link the codebase to a project. Interactive messaging will guide you.
