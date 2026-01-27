@@ -1,0 +1,49 @@
+Welcome to the kumarajiva developers wiki!
+
+This project is a website to help streamline translation work for Buddhist texts.
+
+This wiki is for developers to document and share how to develop for this project.
+
+
+# Local deployment
+To deploy locally, we need to
+  1. install all application dependencies
+  2. set up all deployment dependencies
+  3. deploy the application with `npm run dev`
+
+## Application Dependencies
+
+The application uses the remix framework, which is built on React.js. Therefore you will need to install node.js. 
+
+We recommend to install node manager [fnm](https://github.com/Schniz/fnm), and package manager [pnpm](https://pnpm.io/). `fnm` is known to be faster, and `pnpm` is known to resolve dependencies better, and it keeps a central repository of packages, saving disk space. `pnpm` is required for husky's pre-commit git hook.
+
+
+For example, to install `fnm` on Linux, run
+```
+curl -fsSL https://fnm.vercel.app/install | bash
+```
+
+Then you can install the latest node/npm with
+
+```
+fnm --latest install 
+```
+ 
+now in the root directory of this repository, install the node dependencies with
+
+```
+pnpm install
+```
+
+## Deployment Dependencies
+To deploy locally, we need the environment variables. These are stored in Vercel, both `dev` and `production` versions.
+
+Install [vercel cli](https://vercel.com/docs/cli), to be able to download environment variables.
+
+```
+vercel env pull
+```
+    
+you'll need to log into vercel, and link the codebase to a project. Interactive messaging will guide you.
+
+You'll need access to the resend api key - either from the maintainer, or from your own resend account. add
