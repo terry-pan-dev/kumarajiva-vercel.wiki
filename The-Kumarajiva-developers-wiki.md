@@ -49,3 +49,8 @@ vercel env pull
 you'll need to log into vercel, and link the codebase to a project. Interactive messaging will guide you.
 
 You'll need access to the resend api key - either from the maintainer, or from your own resend account. 
+
+## Maintenance Tips
+
+You can keep an eye on the versions of dependencies using `pnpm outdated`.
+It gives a list outdated packages, the current version, and the latest version, so you can targettedly 
