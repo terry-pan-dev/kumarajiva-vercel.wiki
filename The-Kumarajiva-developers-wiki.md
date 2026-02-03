@@ -9,7 +9,7 @@ This wiki is for developers to document and share how to develop for this projec
 To deploy locally, we need to
   1. install all application dependencies
   2. set up all deployment dependencies
-  3. deploy the application with `npm run dev`
+  3. deploy the application with `pnpm run dev`
 
 ## Application Dependencies
 
@@ -35,6 +35,8 @@ now in the root directory of this repository, install the node dependencies with
 pnpm install
 ```
 
+to update pnpm itself, run `pnpm self-update`.
+
 ## Deployment Dependencies
 To deploy locally, we need the environment variables. These are stored in Vercel, both `dev` and `production` versions.
 
@@ -46,4 +48,4 @@ vercel env pull
     
 you'll need to log into vercel, and link the codebase to a project. Interactive messaging will guide you.
 
-You'll need access to the resend api key - either from the maintainer, or from your own resend account. add
+You'll need access to the resend api key - either from the maintainer, or from your own resend account. 
