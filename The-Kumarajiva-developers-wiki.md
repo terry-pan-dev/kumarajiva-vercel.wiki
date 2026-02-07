@@ -4,6 +4,8 @@ This project is a website to help streamline translation work for Buddhist texts
 
 This wiki is for developers to document and share how to develop for this project.
 
+This application is a remix/react application. New to this framework? Checkout our cheatsheet for understanding how this application is structured.
+
 
 # Local deployment
 To deploy locally, we need to
