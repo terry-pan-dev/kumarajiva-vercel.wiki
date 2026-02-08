@@ -1,6 +1,13 @@
 This application is in remix/react.
 
-Below is information we gleaned from the internet to help you understand how the application is structured.
+Below is information we incrementally learned to help you understand how the application is structured.
+
+
+## Sidebar
+The sidebar can be found in `app/components/SideBarMenu.tsx` set to `menuItems`. This contains the icon, the label, and the route.
+
+The routes themselves are in `app/routes` and each filename is a route, where the period is replaced with a forward slash in the url. 
+
 
 ## What Remix brings on top of React
 
