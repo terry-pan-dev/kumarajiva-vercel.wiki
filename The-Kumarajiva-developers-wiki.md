@@ -30,7 +30,13 @@ Then you can install the latest node/npm with
 ```
 fnm install --latest 
 ```
- 
+
+To install pnpm,
+
+```
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+```
+
 now in the root directory of this repository, install the node dependencies with
 
 ```
