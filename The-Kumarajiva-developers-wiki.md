@@ -28,7 +28,7 @@ curl -fsSL https://fnm.vercel.app/install | bash
 Then you can install the latest node/npm with
 
 ```
-fnm --latest install 
+fnm install --latest 
 ```
  
 now in the root directory of this repository, install the node dependencies with
