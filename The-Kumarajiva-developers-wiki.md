@@ -48,7 +48,13 @@ to update pnpm itself, run `pnpm self-update`.
 ## Deployment Dependencies
 To deploy locally, we need the environment variables. These are stored in Vercel, both `dev` and `production` versions.
 
-Install [vercel cli](https://vercel.com/docs/cli), to be able to download environment variables.
+Install [vercel cli](https://vercel.com/docs/cli), 
+
+```
+pnpm i -g vercel
+```
+
+to be able to download environment variables.
 
 ```
 vercel env pull
