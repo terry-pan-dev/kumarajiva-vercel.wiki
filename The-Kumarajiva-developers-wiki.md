@@ -70,3 +70,170 @@ You can keep an eye on the versions of dependencies using `pnpm outdated`.
 It gives a list outdated packages, the current version, and the latest version, so you can targettedly update packages.
 
 if the pre-commit linter has fixable errors. you can fix them by running `pnpm run lint --fix`
+
+## Database model refactor
+
+Currently considering a database refactor.
+
+### Current
+the current model in DBML
+
+```
+Table sutras {
+  id uuid [pk]
+  title text [not null]
+  subtitle text
+  category text [not null]
+  translator text [not null]
+  language varchar [not null, note: 'enum: chinese, english, sanskrit, indonesian']
+  parent_id uuid [ref: > sutras.id]
+  finish boolean [not null, default: false]
+  cbeta text [not null]
+  team_id uuid [not null]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+  created_by text [not null]
+  updated_by text [not null]
+}
+
+Table rolls {
+  id uuid [pk]
+  title text [not null]
+  subtitle text [not null]
+  parent_id uuid [ref: > rolls.id]
+  sutra_id uuid [not null, ref: > sutras.id]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+  created_by text [not null]
+  updated_by text [not null]
+}
+
+Table paragraphs {
+  id uuid [pk]
+  parent_id uuid [ref: > paragraphs.id]
+  roll_id uuid [not null, ref: > rolls.id]
+  number integer [not null, default: 0]
+  order text [not null, default: '0']
+  language varchar [not null, note: 'enum: chinese, english, sanskrit, indonesian']
+  content text [not null]
+  search_id text
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+  created_by text [not null]
+  updated_by text [not null]
+}
+
+Table references {
+  id uuid [pk]
+  paragraph_id uuid [not null, ref: > paragraphs.id]
+  order text [not null, default: '0']
+  sutra_name text [not null]
+  content text [not null]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+  created_by text [not null]
+  updated_by text [not null]
+}
+
+Table paragraphs_history {
+  paragraph_id uuid [not null, ref: > paragraphs.id]
+  updated_at timestamp [not null]
+  old_content text [not null]
+  new_content text [not null]
+  updated_by text [not null]
+}
+
+```
+
+### Proposal
+the proposed model in DBML
+
+```
+Table works {
+  id uuid [pk]
+  title text [not null]
+  cbeta text [not null]
+  category text [not null]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+  created_by text [not null]
+  updated_by text [not null]
+}
+
+Table documents {
+  id uuid [pk]
+  work_id uuid [not null, ref: > works.id]
+  title text [not null]
+  subtitle text
+  language varchar [not null, note: 'enum: chinese, english, sanskrit, indonesian']
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+  created_by text [not null]
+  updated_by text [not null]
+}
+
+Table contributors {
+  id uuid [pk]
+  document_id uuid [not null, ref: > documents.id]
+  name text [not null]
+  role varchar [not null, note: 'enum: author, translator, commentator, editor']
+}
+
+Table sections {
+  id uuid [pk]
+  document_id uuid [not null, ref: > documents.id]
+  parent_id uuid [ref: > sections.id]
+  title text
+  order integer [not null, default: 0]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+  created_by text [not null]
+  updated_by text [not null]
+}
+
+Table paragraphs {
+  id uuid [pk]
+  document_id uuid [not null, ref: > documents.id]
+  section_id uuid [ref: > sections.id]
+  passage_key text [not null, note: 'unique within a work by convention; aligns equivalent passages across documents']
+  order integer [not null, default: 0]
+  content text [not null]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+  created_by text [not null]
+  updated_by text [not null]
+}
+
+Table projects {
+  id uuid [pk]
+  name text [not null]
+  source_document_id uuid [not null, ref: > documents.id]
+  target_document_id uuid [not null, ref: > documents.id]
+  finish boolean [not null, default: false]
+  team_id uuid [not null]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+  created_by text [not null]
+  updated_by text [not null]
+}
+
+Table project_references {
+  project_id uuid [not null, ref: > projects.id]
+  document_id uuid [not null, ref: > documents.id]
+  order integer [not null, default: 0]
+
+  indexes {
+    (project_id, document_id) [pk]
+  }
+}
+
+```
