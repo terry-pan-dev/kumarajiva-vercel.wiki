@@ -6,6 +6,8 @@ This wiki is for developers to document and share how to develop for this projec
 
 This application is a remix/react application. New to this framework? Checkout our cheatsheet for understanding how this application is structured.
 
+This application is deployed using Vercel. It has convenient branch and PR deployments, but these are only visible to members of the team in Vercel - to share these deployments with other people, you must change the permissions to allow anyone with the link.
+
 
 # Local deployment
 To deploy locally, we need to
