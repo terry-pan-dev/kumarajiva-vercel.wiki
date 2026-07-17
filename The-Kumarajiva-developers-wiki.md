@@ -73,6 +73,30 @@ It gives a list outdated packages, the current version, and the latest version, 
 
 if the pre-commit linter has fixable errors. you can fix them by running `pnpm run lint --fix`
 
+## Developer Tips
+
+### Tests
+we have unit tests run by vitest, and end to end tests run by playwright. 
+to run the unit tests, you can run `pnpm run test`
+to run the e2e tests, first install the compatible browser
+`pnpm exec playwright install chromium 2>&1 | tail -20`
+
+then run `pnpm run e2e`
+
+## Database migration 
+
+if the schema changes, you can create migration script for the database tables using
+
+```
+pnpm run db:generate
+```
+
+This creates a new sql script within `drizzle/migrations` that iterates the prefix number with a random name, and adds a new entry to `drizzle/migrations/meta/_journal.json`. You might want to rename the file to something more indicative of the work. 
+
+to run the new sql script, run `pnpm run db:migrate`
+
+Actual data migrations live in `drizzle/migrations/data` and the command for executing it are in package.json.
+
 ## Database model refactor
 
 Currently considering a database refactor.
@@ -240,16 +264,3 @@ Table project_references {
 
 ```
 
-## Database migration 
-
-if the schema changes, you can create migration script for the database tables using
-
-```
-pnpm run db:generate
-```
-
-This creates a new sql script within `drizzle/migrations` that iterates the prefix number with a random name, and adds a new entry to `drizzle/migrations/meta/_journal.json`. You might want to rename the file to something more indicative of the work. 
-
-to run the new sql script, run `pnpm run db:migrate`
-
-Actual data migrations live in `drizzle/migrations/data` and the command for executing it are in package.json.
