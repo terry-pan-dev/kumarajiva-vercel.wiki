@@ -239,3 +239,17 @@ Table project_references {
 }
 
 ```
+
+## Database migration 
+
+if the schema changes, you can create migration script for the database tables using
+
+```
+pnpm run db:generate
+```
+
+This creates a new sql script within `drizzle/migrations` that iterates the prefix number with a random name, and adds a new entry to `drizzle/migrations/meta/_journal.json`. You might want to rename the file to something more indicative of the work. 
+
+to run the new sql script, run `pnpm run db:migrate`
+
+Actual data migrations live in `drizzle/migrations/data` and the command for executing it are in package.json.
